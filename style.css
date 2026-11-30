@@ -1,0 +1,257 @@
+/* ===== MÀU SẮC: dùng biến để hỗ trợ sáng/tối ===== */
+:root {
+    --bg: #fdf3dc;
+    --card: #fffaf0;
+    --ink: #1d1d1f;
+    --mut: #5b5b60;
+    --line: #1d1d1f;
+    --org: #b86a00;
+    --blu: #1f5fa8;
+    --grn: #0a8a5e;
+    --red: #c0392b;
+    --grid: #e3d9bf;
+    --ground: #555;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+@media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #1b1a17;
+        --card: #26241f;
+        --ink: #f3efe6;
+        --mut: #b5afa0;
+        --line: #f3efe6;
+        --org: #f0a43a;
+        --blu: #6aa8f0;
+        --grn: #3fd3a0;
+        --red: #ff7b6b;
+        --grid: #3a372f;
+        --ground: #aaa
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #1b1a17;
+    --card: #26241f;
+    --ink: #f3efe6;
+    --mut: #b5afa0;
+    --line: #f3efe6;
+    --org: #f0a43a;
+    --blu: #6aa8f0;
+    --grn: #3fd3a0;
+    --red: #ff7b6b;
+    --grid: #3a372f;
+    --ground: #aaa
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.45
+}
+
+.wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px
+}
+
+h1 {
+    font-size: clamp(24px, 5vw, 38px);
+    margin: 4px 0;
+    font-weight: 900
+}
+
+.goal {
+    border-left: 5px solid #f5c542;
+    padding-left: 10px;
+    color: var(--mut);
+    margin: 6px 0 16px
+}
+
+.card {
+    background: var(--card);
+    border: 3px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 14px
+}
+
+canvas {
+    width: 100%;
+    display: block;
+    background: var(--card);
+    border-radius: 10px
+}
+
+.mono {
+    font-family: Consolas, "Courier New", monospace
+}
+
+.formula {
+    font-size: clamp(15px, 3.2vw, 22px);
+    font-weight: 700;
+    color: var(--grn)
+}
+
+.sub {
+    color: var(--mut)
+}
+
+/* ===== THANH TRƯỢT ===== */
+.ctl {
+    display: grid;
+    grid-template-columns: 150px 1fr 70px;
+    gap: 10px;
+    align-items: center;
+    margin: 8px 0
+}
+
+.ctl b {
+    font-size: 14px
+}
+
+.ctl output {
+    text-align: right;
+    font-weight: 700
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--org)
+}
+
+@media(max-width:560px) {
+    .ctl {
+        grid-template-columns: 100px 1fr 56px
+    }
+}
+
+/* ===== Ô SỐ LIỆU ===== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px
+}
+
+.stat {
+    border: 3px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    background: var(--card)
+}
+
+.stat small {
+    display: block;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--mut);
+    font-size: 11px;
+    text-transform: uppercase
+}
+
+.stat span {
+    font-family: Consolas, monospace;
+    font-size: 22px;
+    font-weight: 800
+}
+
+button {
+    font: inherit;
+    font-weight: 700;
+    border: 3px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 8px 14px;
+    cursor: pointer
+}
+
+button.go {
+    background: var(--grn);
+    color: #fff;
+    border-color: var(--grn)
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0
+}
+
+.phase {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+.phase div {
+    flex: 1;
+    min-width: 140px;
+    border: 2px dashed var(--mut);
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 13px;
+    color: var(--mut)
+}
+
+.phase div.on {
+    border: 2px solid var(--org);
+    color: var(--ink);
+    background: rgba(240, 164, 58, .18)
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px
+}
+
+@media(max-width:620px) {
+    .charts {
+        grid-template-columns: 1fr
+    }
+}
+
+.tw {
+    overflow-x: auto
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+    min-width: 520px
+}
+
+th,
+td {
+    border: 1px solid var(--mut);
+    padding: 5px 8px;
+    text-align: center
+}
+
+input[type=number] {
+    width: 90px;
+    font: inherit;
+    padding: 4px;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink)
+}
