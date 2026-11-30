@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phòng thí nghiệm xe bóng bay phản lực</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>🎈 Thí nghiệm xe bóng bay phản lực</h1>
+    <div class="goal">Thí nghiệm được thực hiện và mô phỏng bởi nhóm Quantum</div>
+
+    <!-- ===== KHU MÔ PHỎNG ===== -->
+    <div class="card">
+      <div class="formula mono" id="eq">F_đ − F_cản = m·a</div>
+      <div class="sub mono" id="eq2">t = 0,00 s</div>
+      <canvas id="sim" width="920" height="270"></canvas>
+      <div class="phase" style="margin-top:8px">
+        <div id="ph1"><b>GĐ1</b> Bắt đầu: khí thoát ra, F_đ &gt; lực cản → tăng tốc</div>
+        <div id="ph2"><b>GĐ2</b> Đang chạy: F_đ giảm dần theo áp suất bóng</div>
+        <div id="ph3"><b>GĐ3</b> Hết khí: chạy theo quán tính, cản làm xe dừng</div>
+      </div>
+      <div class="row">
+        <button class="go" id="btnRun">▶ Thả xe</button>
+        <button id="btnReset">↺ Đặt lại</button>
+        <label><input type="checkbox" id="chkF" checked> Hiện vectơ lực</label>
+        <label>Tốc độ phát: <select id="speed">
+            <option value="1">×1</option>
+            <option value="0.5">×0,5</option>
+            <option value="0.25">×0,25</option>
+          </select></label>
+      </div>
+    </div>
+
+    <!-- ===== THAM SỐ THÍ NGHIỆM ===== -->
+    <div class="card">
+      <div class="ctl"><b>m – khối lượng xe (kg)</b><input type="range" id="m" min="0.10" max="0.60" step="0.01"
+          value="0.20"><output id="mO"></output></div>
+      <div class="ctl"><b>d – đường kính bóng (cm)</b><input type="range" id="d" min="10" max="30" step="1"
+          value="20"><output id="dO"></output></div>
+      <div class="ctl"><b>μ_r – hệ số cản lăn</b><input type="range" id="mu" min="0.005" max="0.15" step="0.005"
+          value="0.03"><output id="muO"></output></div>
+      <div class="ctl"><b>Mặt sàn</b>
+        <select id="floor">
+          <option value="0.02">Sàn nhẵn (μ_r ≈ 0,02)</option>
+          <option value="0.03" selected>Sàn gạch (μ_r ≈ 0,03)</option>
+          <option value="0.08">Thảm mỏng (μ_r ≈ 0,08)</option>
+          <option value="0.12">Sàn gồ ghề (μ_r ≈ 0,12)</option>
+        </select><span></span>
+      </div>
+      <div class="sub" style="font-size:13px">Mô hình giản lược: lực đẩy giảm tuyến tính F_đ(t) = F₀(1 − t/T). Bóng càng
+        to → F₀ và thời gian xả T càng lớn (hệ số chọn để có số liệu hợp lí, có thể sửa ở phần CẤU HÌNH trong mã).</div>
+    </div>
+
+    <!-- ===== KẾT QUẢ ===== -->
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><small>Quãng đường s</small><span id="oS">0,00 m</span></div>
+        <div class="stat"><small>Thời gian chạy t</small><span id="oT">0,00 s</span></div>
+        <div class="stat"><small>Vận tốc tức thời v</small><span id="oV">0,00 m/s</span></div>
+        <div class="stat"><small>v lớn nhất</small><span id="oVm">0,00 m/s</span></div>
+        <div class="stat"><small>v trung bình = s/t</small><span id="oVtb">0,00 m/s</span></div>
+      </div>
+    </div>
+
+    <div class="card charts">
+      <div><b style="color:var(--org)">F_đ theo thời gian</b><canvas id="cF" width="440" height="190"></canvas></div>
+      <div><b style="color:var(--blu)">v theo thời gian</b><canvas id="cV" width="440" height="190"></canvas></div>
+    </div>
+
+    <!-- ===== BẢNG SỐ LIỆU + SAI SỐ ===== -->
+    <div class="card">
+      <b>Bảng số liệu</b> <span class="sub">(mỗi cấu hình đo ≥ 3 lần, giữ nguyên các yếu tố khác)</span>
+      <div class="row"><button id="btnSave">＋ Lưu lần chạy này</button><button id="btnClr">🗑 Xóa bảng</button><button
+          id="btnCsv">⬇ Xuất CSV</button></div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>m (kg)</th>
+              <th>d (cm)</th>
+              <th>μ_r</th>
+              <th>s (m)</th>
+              <th>t (s)</th>
+              <th>v_tb (m/s)</th>
+            </tr>
+          </thead>
+          <tbody id="tb"></tbody>
+          <tfoot id="tf"></tfoot>
+        </table>
+      </div>
+      <hr>
+      <b>So sánh thực nghiệm – mô phỏng:</b>
+      <div class="row">s<sub>TN</sub> đo được = <input type="number" id="sTN" step="0.01" min="0"> m
+        <button id="btnErr">Tính sai số δ</button> <span id="err" class="mono"></span>
+      </div>
+      <div class="sub" style="font-size:13px">δ = |A_TN − A_MP| / |A_MP| × 100%. Nguyên nhân sai lệch: bóng xì khí, phụt
+        khí lệch hướng, xe lệch trục, sàn không đều, sai số bấm giờ/đo quãng đường.</div>
+    </div>
+
+    <div class="card sub" style="font-size:14px">
+      <b style="color:var(--ink)">Ghi nhớ:</b> KHÍ PHỤT RA → LỰC ĐẨY XUẤT HIỆN → XE TĂNG TỐC &nbsp;|&nbsp; MA SÁT + LỰC
+      CẢN → HAO HỤT CƠ NĂNG → XE GIẢM TỐC.<br>
+      Lực đẩy lên xe và lực xe đẩy khí là <u>cặp lực – phản lực</u> (Định luật III Newton): cùng độ lớn, ngược chiều,
+      đặt lên <u>hai vật khác nhau</u> nên không triệt tiêu. P và N cùng đặt lên xe nên <u>không</u> phải cặp lực – phản
+      lực.
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
