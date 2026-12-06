@@ -4,10 +4,10 @@
 const CFG = {
   g: 9.8,          // gia tốc trọng trường (m/s²)
   rho: 1.2,        // khối lượng riêng không khí (kg/m³)
-  Cd: 0.8,         // hệ số cản khí động
-  A: 0.008,        // diện tích mặt cắt trước của xe (m²)
-  F0_per_cm: 0.015,// F₀ = F0_per_cm · d  (N) – lực đẩy ban đầu tỉ lệ cỡ bóng
-  T_per_cm: 0.15,  // T = T_per_cm · d (s)  – thời gian khí thoát hết
+  Cd: 0,         // hệ số cản khí động (bỏ vì không đo được)
+  A: 0,        // diện tích mặt cắt trước của xe (m²) (bỏ vì không đo được)
+  F0_per_cm: 0.006,// F₀ = F0_per_cm · d  (N) – lực đẩy ban đầu tỉ lệ cỡ bóng
+  T_per_cm: 0.1205,  // T = T_per_cm · d (s)  – thời gian khí thoát hết
   dt: 0.001        // bước thời gian tích phân (s)
 };
 
